@@ -42,10 +42,47 @@ h1 span{display:block}
 .soon{display:inline-block;margin-top:1.75rem;background:#fff;color:var(--deep);font-weight:900;padding:.85rem 1.4rem;border-radius:999px;text-decoration:none}
 .soon:hover{background:#e4f2ea}
 .first .small{font-size:1rem;margin-top:.9rem;max-width:36ch}
-.slips{display:flex;justify-content:center;height:27rem}
-.slips img{width:17.5rem;align-self:flex-start;filter:drop-shadow(0 .75rem 1rem rgb(0 40 25/.35))}
-.slips .a{transform:rotate(-4deg)}
-.slips .b{transform:rotate(4deg);margin:2.5rem 0 0 -6rem;z-index:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0!important}
+.try{width:min(21rem,100%);margin-inline:auto}
+.try form{margin-bottom:1.5rem;scroll-margin-top:1rem}
+.try label{display:block;font-weight:900;margin-bottom:.5rem}
+.try input{width:100%;font:inherit;font-size:1.125rem;color:var(--ink);background:#fff;border:0;border-radius:.9rem;padding:.8rem 1rem}
+.try input::placeholder{color:#686d70}
+.try input:focus-visible,.ask button:focus-visible,.count button:focus-visible{outline:3px solid #ffd76a;outline-offset:3px}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+.ask button,.count button{font:900 1.0625rem/1.2 Nunito,system-ui,sans-serif;border:0;border-radius:999px;padding:.95rem 1rem;cursor:pointer}
+.ask button{background:var(--ink);color:#fff}
+.ask button:active,.count button:active{transform:scale(.96)}
+.machine{min-height:31rem;padding-bottom:3rem}
+.body{display:block;width:100%;overflow:visible}
+.white{fill:#fff}.lid{fill:#0b4f35;transform:translateY(-34px)}.lamp{fill:#3cc48e}
+.glad{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;opacity:0}
+.brow{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
+.lid,.brow{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+[data-state=done] .white,[data-state=done] .look{opacity:0}[data-state=done] .glad{opacity:1}
+[data-state=done] .brow{transform:translateY(-7px)}
+[data-state=late] .lid{transform:none}
+[data-state=late] .brow.l{transform:translateY(9px) rotate(6deg)}[data-state=late] .brow.r{transform:translateY(-9px) rotate(-10deg)}
+[data-state=late] .lamp{fill:#ff7b5f}[data-state=print] .lamp{fill:#ffd76a}
+.out{position:relative;margin:-10.200% 11% 0;clip-path:inset(0 -3rem -40rem)}
+.slip{display:block;width:100%;height:auto;filter:drop-shadow(0 .6rem .8rem rgb(0 40 25/.3))}
+.paper{background:#fffef9;color:var(--ink);padding:1.4rem 1.15rem 1.2rem;line-height:1.35;font-weight:900;font-size:.78rem;--z:.62rem;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - .4rem),95% 100%,90% calc(100% - .4rem),85% 100%,80% calc(100% - .4rem),75% 100%,70% calc(100% - .4rem),65% 100%,60% calc(100% - .4rem),55% 100%,50% calc(100% - .4rem),45% 100%,40% calc(100% - .4rem),35% 100%,30% calc(100% - .4rem),25% 100%,20% calc(100% - .4rem),15% 100%,10% calc(100% - .4rem),5% 100%,0 calc(100% - .4rem))}
+.paper div{display:flex;justify-content:space-between;gap:.5rem}
+.paper .hd{border-bottom:2px dashed #cfcabd;padding-bottom:.5rem;margin-bottom:.7rem;align-items:baseline}
+.paper .hd b{font-size:1.05rem}
+.paper i{font-style:normal;color:#5d6266}
+.paper p{margin:0;max-width:none;font-size:inherit}
+.paper .what{font-size:1.85rem;line-height:1.05;letter-spacing:-.02em;margin:.15rem 0 .9rem;overflow-wrap:anywhere}
+.paper .what.long{font-size:1.4rem}
+.paper .sum{border-top:2px dashed #cfcabd;padding-top:.6rem}
+.paper .st{font-size:2.5rem;line-height:1.05;letter-spacing:-.03em;margin-top:.35rem;color:var(--green)}
+.paper.no .st{color:var(--brick);font-size:2.15rem}
+.paper .q{font-size:.88rem;margin:.1rem 0 .8rem}
+.count{display:flex;align-items:center;gap:1.5rem;margin-top:2rem}
+.count svg{width:8.500rem;flex:none;overflow:visible}
+.count button{background:var(--gold);color:#fff;padding-inline:1.4rem}
+.count p{margin:0 0 .8rem;font-weight:900;font-size:1.25rem}
 section{padding-block:clamp(4rem,9vw,7rem)}
 .say{display:grid;gap:2.5rem}
 .say p,.bless p{margin-top:1.1rem;max-width:44ch}
@@ -75,13 +112,21 @@ footer span{padding:.55rem 0;margin-right:auto}
 @media(min-width:56rem){
  .first{grid-template-columns:1.1fr 1fr;align-items:start;padding-top:3.5rem}
  .first>div:first-child{padding-bottom:4rem}
- .slips{height:36rem}.slips img{width:21rem}
  .say{grid-template-columns:1fr 1fr;gap:4rem}.bless .wrap{grid-template-columns:1fr 1fr;gap:4rem}
 }
-@media(max-width:24rem){.slips img{width:15rem}.slips{height:23rem}}
 @media(prefers-reduced-motion:no-preference){
- .slips img{animation:print 1.1s cubic-bezier(.2,.8,.2,1) both}.slips .b{animation-delay:.18s}
- @keyframes print{from{translate:0 9rem;opacity:0}}
+ .body{animation:breathe 4s ease-in-out infinite;transform-origin:50% 80%}
+ [data-state=idle] .lid,[data-state=type] .lid{animation:blink 5.200s infinite}
+ .machine[data-state=print]{animation:shake .12s linear infinite}
+ [data-state=print] .lamp{animation:flash .25s steps(2) infinite}
+ .machine[data-state=done]{animation:hop .55s cubic-bezier(.3,.7,.4,1) 2}
+ .machine[data-state=late]{animation:no 1.100s ease-in-out}
+ @keyframes breathe{50%{transform:scaleY(1.015)}}
+ @keyframes blink{0%,95%,100%{transform:translateY(-34px)}97%{transform:translateY(16px)}}
+ @keyframes shake{25%{transform:translate(1px,-1px)}75%{transform:translate(-1px,1px)}}
+ @keyframes flash{50%{opacity:.2}}
+ @keyframes hop{40%{transform:translateY(-11px)}}
+ @keyframes no{20%{transform:translateX(-8px)}45%{transform:translateX(8px)}70%{transform:translateX(-5px)}}
 }
 </style>
 </head>
@@ -95,9 +140,26 @@ footer span{padding:.55rem 0;margin-right:auto}
    <a class="soon" href="mailto:gettomon23@gmail.com?subject=Tell%20me%20when%20Tomon%20is%20out">Tell me when it’s out</a>
    <p class="small">Coming soon to Google Play and the App Store.</p>
   </div>
-  <div class="slips">
-   <img class="a" src="receipt-done.webp" width="680" height="985" alt="A Tomon Receipt. You said you would: Send the invoice. Status: Done. Promise kept. Nobody saw that coming.">
-   <img class="b" src="receipt-not-done.webp" width="680" height="985" alt="A Tomon Receipt. You said you would: Gym with Ade. Overdue by 3 days. Status: Not done. The intention was beautiful.">
+  <div class="try">
+   <form id="say" hidden>
+    <label for="t">What did you say you would do?</label>
+    <input id="t" maxlength="38" autocomplete="off" placeholder="Send the invoice" enterkeyhint="done">
+    <div class="ask"><button type="button" data-kept="1">I did it</button><button type="button" data-kept="0">I didn’t</button></div>
+   </form>
+   <div class="machine" id="m" data-state="idle">
+    <svg class="body" viewBox="0 0 340 150" aria-hidden="true"><defs><clipPath id="e1"><ellipse cx="125" cy="62" rx="28" ry="30"/></clipPath><clipPath id="e2"><ellipse cx="215" cy="62" rx="28" ry="30"/></clipPath></defs>
+     <rect x="6" y="10" width="328" height="132" rx="34" fill="#08402a"/>
+     <rect x="6" y="6" width="328" height="128" rx="34" fill="#0b4f35"/>
+     <circle class="lamp" cx="300" cy="34" r="6"/>
+     <g class="eye"><ellipse class="white" cx="125" cy="62" rx="27" ry="29"/><g class="look"><circle cx="125" cy="62" r="13" fill="#16181a"/><circle cx="130" cy="56" r="4.500" fill="#fff"/></g><g clip-path="url(#e1)"><path class="lid" d="M94 28h62v32H94z"/></g><path class="glad" d="M102 68q23-34 46 0"/></g>
+     <g class="eye"><ellipse class="white" cx="215" cy="62" rx="27" ry="29"/><g class="look"><circle cx="215" cy="62" r="13" fill="#16181a"/><circle cx="220" cy="56" r="4.500" fill="#fff"/></g><g clip-path="url(#e2)"><path class="lid" d="M184 28h62v32h-62z"/></g><path class="glad" d="M192 68q23-34 46 0"/></g>
+     <path class="brow l" d="M103 25q22-10 44 0"/><path class="brow r" d="M193 25q22-10 44 0"/>
+     <rect x="34" y="108" width="272" height="15" rx="7.500" fill="#03170f"/>
+    </svg>
+    <div class="out" id="out"><img class="slip" src="receipt-done.webp" width="680" height="985" alt="A Tomon Receipt. You said you would: Send the invoice. Status: Done. Promise kept. Nobody saw that coming."></div>
+   </div>
+   <p class="sr" id="said" aria-live="polite"></p>
+  </div>
   </div>
  </div>
 </div></header>
@@ -115,7 +177,11 @@ footer span{padding:.55rem 0;margin-right:auto}
 <section class="bless"><div class="wrap">
  <div><h2>Not everything is a deadline.</h2>
   <p>Write down the people and things you’re grateful for. Search them years from now, or print a week of thank-yous.</p>
-  <p>There are no roasts here.</p></div>
+  <p>There are no roasts here.</p>
+  <div class="count" id="count" hidden>
+   <svg viewBox="0 0 140 170" aria-hidden="true"><path d="M30 26h80v10q18 8 18 28v78q0 18-18 18H30q-18 0-18-18V64q0-20 18-28z" fill="#fffaf0"/><g id="stars"></g><path d="M30 26h80v10q18 8 18 28v78q0 18-18 18H30q-18 0-18-18V64q0-20 18-28z" fill="none" stroke="#7d540a" stroke-width="5" stroke-linejoin="round"/></svg>
+   <div><p id="n" aria-live="polite">Name one.</p><button type="button" id="one">Count one</button></div>
+  </div></div>
  <img src="receipt-blessings.webp" width="680" height="985" loading="lazy" alt="A Tomon thank-you Receipt. This week I’m grateful for good health, Mama who still checks on me, and light all weekend. Total: 3.">
 </div></section>
 <section><div class="wrap"><h2>One question on each page</h2>
@@ -141,5 +207,51 @@ footer span{padding:.55rem 0;margin-right:auto}
  <a href="mailto:gettomon23@gmail.com">Support: gettomon23@gmail.com</a>
  <a href="https://tomonapp.github.io/tomon-privacy/">Privacy</a>
  <a href="https://tomonapp.github.io/tomon-privacy/delete-data.html">Delete my data</a></div></footer>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),m=$('#m'),out=$('#out'),t=$('#t'),still=matchMedia('(prefers-reduced-motion:reduce)');
+$('#say').hidden=$('#count').hidden=false;
+// the character: idle, type, print, done, late
+let clock,busy=0,no=0;const state=s=>{m.dataset.state=s};
+const eyes=[...document.querySelectorAll('.look')];let gx=0,gy=0,x=0,y=0,run=0;
+const move=()=>{x+=(gx-x)*.18;y+=(gy-y)*.18;eyes.forEach(e=>e.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`));run=Math.abs(gx-x)+Math.abs(gy-y)>.05?requestAnimationFrame(move):0};
+const look=(a,b)=>{gx=a;gy=b;if(still.matches){x=a;y=b}if(!run)run=requestAnimationFrame(move)};
+const at=(px,py)=>{const r=$('.body').getBoundingClientRect(),dx=px-r.left-r.width/2,dy=py-r.top-r.height*.41,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/120);look(dx/d*12*k,dy/d*13*k)};
+addEventListener('pointermove',e=>{if(!busy&&document.activeElement!==t)at(e.clientX,e.clientY)},{passive:true});
+const read=()=>{if(busy)return;state('type');const r=t.getBoundingClientRect();at(r.left+20+Math.min(r.width-40,t.value.length*9),r.top+r.height/2)};
+t.addEventListener('focus',read);t.addEventListener('input',read);t.addEventListener('blur',()=>{if(!busy&&m.dataset.state==='type')state('idle')});
+const pick=a=>{const l=a.shift();a.push(l);return l};
+const yes=['Rare footage of follow-through.','Said it. Did it.','Proof you’re not all talk.','Promise kept. Nobody saw that coming.'],
+ nah=['The intention was beautiful.','Still pending. Like a download stuck at 99%.','Still waiting for you. Patiently. For now.','You didn’t miss the deadline. You relocated it.'];
+const day=d=>new Date(Date.now()-d*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}).toUpperCase();
+const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids);return e};
+const row=(a,b)=>el('div','',el('i','',a),el('span','',b));
+function slip(what,kept,line){const p=el('div','paper'+(kept?'':' no'),
+ el('div','hd',el('b','','TOMON'),el('i','','Receipt No. '+ ++no)),el('p','',el('i','','You said you would')),
+ el('p','what'+(what.length>18?' long':''),what),
+ el('p','sum'),row('DEADLINE',day(kept?0:3)),kept?row('COMPLETED',day(0)):row('OVERDUE BY','3 DAYS'),
+ el('p','st',kept?'DONE.':'NOT DONE.'),el('p','q',line),el('p','',el('i','','Have you done this?')));
+ return el('div','slip',p)}
+async function print(kept){if(busy)return;busy=1;clearTimeout(clock);
+ t.blur();const box=$('#say').getBoundingClientRect();if(m.getBoundingClientRect().top+430>innerHeight||box.top<0)$('#say').scrollIntoView({block:'start',behavior:still.matches?'auto':'smooth'});
+ const what=t.value.trim()||t.placeholder,line=pick(kept?yes:nah),old=out.querySelector('.slip'),s=slip(what,kept,line);
+ if(old){if(!still.matches)await old.animate([{transform:'none',opacity:1},{transform:'translate(1.5rem,14rem) rotate(9deg)',opacity:0}],{duration:420,easing:'cubic-bezier(.5,0,.9,.5)'}).finished;old.remove()}
+ state('print');look(0,13);out.append(s);
+ if(!still.matches){const f=[],n=9;for(let i=0;i<=n;i++){const v=`translateY(${-100+100*i/n}%)`;f.push({transform:v,offset:i/n});if(i<n)f.push({transform:v,offset:(i+.45)/n})}await s.animate(f,{duration:1500}).finished}
+ state(kept?'done':'late');look(0,3);
+ $('#said').textContent=`Receipt: ${what}. ${kept?'Done':'Not done'}. ${line}`;busy=0;
+ clock=setTimeout(()=>{if(!busy)state('idle')},kept?2600:4200)}
+document.querySelectorAll('[data-kept]').forEach(b=>b.onclick=()=>print(b.dataset.kept==='1'));
+$('#say').onsubmit=e=>{e.preventDefault();print(true)};
+// the jar: each blessing is a star that drops in and stays
+const NS='http://www.w3.org/2000/svg',jar=$('#stars'),full=20,tint=['#d99a1c','#127a52','#b8361e','#2c5fc4','#6a4cc2'];let n=0;
+$('#one').onclick=()=>{if(n>=full){jar.replaceChildren();n=0}
+ const c=n%4,q=Math.floor(n/4),g=document.createElementNS(NS,'g'),s=document.createElementNS(NS,'path');
+ g.setAttribute('transform',`translate(${31+c*24+(q%2?5:0)} ${143-q*20}) rotate(${n*47%72})`);
+ s.setAttribute('d','M0-11 3.200-3.800 11-3.200 5 1.800 6.900 9.400 0 5.200-6.900 9.400-5 1.800-11-3.200-3.200-3.800z');s.setAttribute('fill',tint[n%5]);g.append(s);jar.append(g);n++;
+ if(!still.matches){const a=-(n*47-47)%72*Math.PI/180,h=150-q*20,u=(d)=>`translate(${(-Math.sin(a)*-d).toFixed(1)}px,${(Math.cos(a)*-d).toFixed(1)}px)`;s.animate([{transform:u(h),easing:'cubic-bezier(.5,0,1,.6)'},{transform:u(0),offset:.6,easing:'ease-out'},{transform:u(9),offset:.78,easing:'ease-in'},{transform:u(0)}],{duration:620})}
+ $('#n').textContent=n===full?'The jar is full.':n===1?'1 blessing.':n+' blessings.'};
+})();
+</script>
 </body>
 </html>
