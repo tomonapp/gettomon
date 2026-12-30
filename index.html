@@ -230,7 +230,7 @@ function slip(what,kept,line){const p=el('div','paper'+(kept?'':' no'),
  el('div','hd',el('b','','TOMON'),el('i','','Receipt No. '+ ++no)),el('p','',el('i','','You said you would')),
  el('p','what'+(what.length>18?' long':''),what),
  el('p','sum'),row('DEADLINE',day(kept?0:3)),kept?row('COMPLETED',day(0)):row('OVERDUE BY','3 DAYS'),
- el('p','st',kept?'DONE.':'NOT DONE.'),el('p','q',line),el('p','',el('i','','Have you done this?')));
+ el('p','st',kept?'DONE.':'NOT DONE.'),el('p','q',line),el('p','',el('i','','Have you done this?'),document.createElement('br'),el('i','','Made at gettomon.com')));
  return el('div','slip',p)}
 async function print(kept){if(busy)return;busy=1;clearTimeout(clock);
  t.blur();const box=$('#say').getBoundingClientRect();if(m.getBoundingClientRect().top+430>innerHeight||box.top<0)(box.height+$('.body').clientHeight+75>innerHeight?m:$('#say')).scrollIntoView({block:'start',behavior:still.matches?'auto':'smooth'});
