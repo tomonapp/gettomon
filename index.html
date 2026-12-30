@@ -49,11 +49,11 @@ h1 span{display:block}
 .try input{width:100%;font:inherit;font-size:1.125rem;color:var(--ink);background:#fff;border:0;border-radius:.9rem;padding:.8rem 1rem}
 .try input::placeholder{color:#686d70}
 .try input:focus-visible,.ask button:focus-visible,.count button:focus-visible{outline:3px solid #ffd76a;outline-offset:3px}
-.ask{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+.ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.6rem;margin-top:.6rem}
 .ask button,.count button{font:900 1.0625rem/1.2 Nunito,system-ui,sans-serif;border:0;border-radius:999px;padding:.95rem 1rem;cursor:pointer}
 .ask button{background:var(--ink);color:#fff}
 .ask button:active,.count button:active{transform:scale(.96)}
-.machine{min-height:31rem;padding-bottom:3rem}
+.machine{scroll-margin-top:1rem;min-height:31rem;padding-bottom:3rem}
 .body{display:block;width:100%;overflow:visible}
 .white{fill:#fff}.lid{fill:#0b4f35;transform:translateY(-34px)}.lamp{fill:#3cc48e}
 .glad{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;opacity:0}
@@ -79,7 +79,7 @@ h1 span{display:block}
 .paper .st{font-size:2.5rem;line-height:1.05;letter-spacing:-.03em;margin-top:.35rem;color:var(--green)}
 .paper.no .st{color:var(--brick);font-size:2.15rem}
 .paper .q{font-size:.88rem;margin:.1rem 0 .8rem}
-.count{display:flex;align-items:center;gap:1.5rem;margin-top:2rem}
+.count{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem;margin-top:2rem}
 .count svg{width:8.500rem;flex:none;overflow:visible}
 .count button{background:var(--gold);color:#fff;padding-inline:1.4rem}
 .count p{margin:0 0 .8rem;font-weight:900;font-size:1.25rem}
@@ -109,7 +109,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem}
 footer a{display:inline-block;padding:.55rem 0}
 footer span{padding:.55rem 0;margin-right:auto}
 @media(min-width:40rem){.phones{grid-template-columns:repeat(3,1fr);gap:1.75rem}.price .cols{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:56rem){
+@media(min-width:53rem){
  .first{grid-template-columns:1.1fr 1fr;align-items:start;padding-top:3.5rem}
  .first>div:first-child{padding-bottom:4rem}
  .say{grid-template-columns:1fr 1fr;gap:4rem}.bless .wrap{grid-template-columns:1fr 1fr;gap:4rem}
@@ -233,7 +233,7 @@ function slip(what,kept,line){const p=el('div','paper'+(kept?'':' no'),
  el('p','st',kept?'DONE.':'NOT DONE.'),el('p','q',line),el('p','',el('i','','Have you done this?')));
  return el('div','slip',p)}
 async function print(kept){if(busy)return;busy=1;clearTimeout(clock);
- t.blur();const box=$('#say').getBoundingClientRect();if(m.getBoundingClientRect().top+430>innerHeight||box.top<0)$('#say').scrollIntoView({block:'start',behavior:still.matches?'auto':'smooth'});
+ t.blur();const box=$('#say').getBoundingClientRect();if(m.getBoundingClientRect().top+430>innerHeight||box.top<0)(box.height+$('.body').clientHeight+75>innerHeight?m:$('#say')).scrollIntoView({block:'start',behavior:still.matches?'auto':'smooth'});
  const what=t.value.trim()||t.placeholder,line=pick(kept?yes:nah),old=out.querySelector('.slip'),s=slip(what,kept,line);
  if(old){if(!still.matches)await old.animate([{transform:'none',opacity:1},{transform:'translate(1.5rem,14rem) rotate(9deg)',opacity:0}],{duration:420,easing:'cubic-bezier(.5,0,.9,.5)'}).finished;old.remove()}
  state('print');look(0,13);out.append(s);

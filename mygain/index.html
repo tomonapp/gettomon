@@ -41,20 +41,21 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2c5f
 .soon{display:inline-block;margin-top:1.75rem;background:var(--in);color:#fff;font-weight:900;padding:.85rem 1.4rem;border-radius:999px;text-decoration:none}
 .soon:hover{background:#0c5c3d}
 .small{color:var(--mute);margin-top:.9rem;max-width:36ch}
+.try,.scale{scroll-margin-top:1rem}
 .try{width:min(27rem,100%);margin-inline:auto}
 .scale{display:block;width:100%;overflow:visible}
 .tot{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.tot div{border-radius:1.1rem;padding:.75rem 1rem;min-width:0}
+.tot div{container-type:inline-size;border-radius:1.1rem;padding:.75rem 1rem;min-width:0}
 .tot .i{background:var(--ins)}.tot .o{background:var(--outs)}
 .tot i{display:block;font-style:normal;font-weight:900;font-size:.95rem}
 .tot .i i{color:#0e6744}.tot .o i{color:#a23526}
-.tot b{display:block;font-weight:900;font-size:clamp(1.2rem,.8rem + 2.2vw,1.65rem);line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden}
+.tot b{display:block;font-weight:900;font-size:min(clamp(1.2rem,.8rem + 2.2vw,1.65rem),17cqi);line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden}
 .tot b span{display:inline-block}
 .read{min-height:3.3em;margin:1rem 0 .9rem;font-size:1.125rem;line-height:1.45}
 form label{display:block;font-weight:900;margin-bottom:.4rem}
 .amt{display:flex;align-items:center;background:#fff;border:2px solid #8a8173;border-radius:.95rem;padding-left:1rem;font-weight:900;font-size:1.5rem}
 .amt input{flex:1;min-width:0;font:inherit;color:inherit;border:0;background:none;padding:.6rem .6rem .6rem .3rem;font-variant-numeric:tabular-nums}
-.go{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.3rem,1fr));gap:.6rem;margin-top:.6rem}
 .go button{font:900 1.0625rem/1.2 Nunito,system-ui,sans-serif;color:#fff;border:0;border-radius:999px;padding:.95rem .6rem;cursor:pointer}
 .go button:active{transform:scale(.96)}
 .go .i{background:var(--in)}.go .o{background:var(--out)}
@@ -77,7 +78,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem}
 footer a{display:inline-block;padding:.55rem 0}
 footer span{padding:.55rem 0;margin-right:auto}
 @media(min-width:40rem){.phones{grid-template-columns:repeat(3,1fr);gap:1.75rem}.cols{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:56rem){.first{grid-template-columns:1.05fr 1fr;align-items:center;gap:4rem;padding-block:1.5rem 5rem}}
+@media(min-width:53rem){.first{grid-template-columns:1.05fr 1fr;align-items:center;gap:4rem;padding-block:1.5rem 5rem}}
 </style>
 </head>
 <body>
@@ -158,8 +159,11 @@ const say=()=>{const d=Math.abs(I-O);$('#read').textContent=!I&&!O?'Nothing reco
 const amount=()=>+a.value.replace(/\D/g,'');
 a.addEventListener('input',()=>{const n=Math.min(amount(),9999999);a.value=n?n.toLocaleString('en-NG'):''});
 a.addEventListener('focus',()=>a.select());
+// the scale comes into view when the button is far below it
+const see=()=>{const T=$('.try'),K=$('.scale'),r=K.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)(T.clientHeight+20<innerHeight?T:K).scrollIntoView({block:'start',behavior:still.matches?'auto':'smooth'})};
 const put=s=>{const n=amount();if(!n){$('#read').textContent='Type an amount first.';a.focus();return}
  if((s?I:O)+n>MAX){$('#read').textContent='That’s as much as this little scale can hold.';return}
+ a.blur();see();setTimeout(see,350);
  if(s){I+=n;show($('#ti'),I);coin(pi)}else{O+=n;show($('#to'),O);coin(po)}say();still.matches?swing(0):setTimeout(swing,300,s?-.7:.7)};
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>put(b.dataset.s==='1'));
 $('#f').onsubmit=e=>{e.preventDefault();put(true)};
